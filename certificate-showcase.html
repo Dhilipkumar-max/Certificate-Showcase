@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Certificate Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #212529;
+            --border-color: #e9ecef;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --hover-shadow-color: rgba(0, 0, 0, 0.15);
+            --success-color: #4cc9f0;
+            --font-primary: 'Poppins', sans-serif;
+        }
+
+        .dark-mode {
+            --primary-color: #4895ef;
+            --secondary-color: #4361ee;
+            --accent-color: #4cc9f0;
+            --background-color: #121212;
+            --card-background: #1e1e1e;
+            --text-color: #f8f9fa;
+            --border-color: #343a40;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --hover-shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Header styles */
+        header {
+            background-color: var(--card-background);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Upload section */
+        .upload-section {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px var(--shadow-color);
+        }
+
+        .upload-section h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .upload-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--card-background);
+            color: var(--text-color);
+            font-family: var(--font-primary);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        .preview-container {
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            grid-column: 1 / -1;
+            width: fit-content;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Filter section */
+        .filter-section {
+            margin-bottom: 2rem;
+        }
+
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .filter-btn {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Certificates section */
+        .certificates-section {
+            margin-bottom: 2rem;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Certificate card */
+        .certificate-card {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px var(--hover-shadow-color);
+        }
+
+        .certificate-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+        }
+
+        .certificate-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .certificate-image i {
+            font-size: 3rem;
+        }
+
+        .certificate-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .certificate-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .certificate-issuer {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .certificate-issuer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .certificate-issuer a:hover {
+            text-decoration: underline;
+        }
+
+        .certificate-description {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .certificate-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .close-modal:hover {
+            background-color: var(--border-color);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            margin-top: 40px;
+        }
+
+        .modal-preview {
+            width: 100%;
+            height: 300px;
+            background-color: #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .modal-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .modal-preview iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .modal-preview i {
+            font-size: 5rem;
+            color: #6c757d;
+        }
+
+        .modal-details h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .modal-details p {
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-details .detail-label {
+            font-weight: 600;
+            display: inline-block;
+            width: 100px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions .btn-primary {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+            
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            main {
+                margin: 1rem auto;
+                padding: 0 0.5rem;
+            }
+            
+            .upload-section {
+                padding: 1.5rem;
+            }
+            
+            .upload-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .certificates-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-filters {
+                justify-content: center;
+            }
+            
+            .filter-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        .no-certificates {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Certificate Showcase</h1>
+        <div class="header-controls">
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="upload-section">
+            <h2>Upload New Certificate</h2>
+            <form id="certificate-form" class="upload-form">
+                <div class="form-group">
+                    <label for="title">Certificate Title</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="issuer">Issuer Organization</label>
+                    <input type="text" id="issuer" name="issuer" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category" required>
+                        <option value="AI/ML">AI/ML</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Internships">Internships</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="file">Image or PDF File</label>
+                    <input type="file" id="file" name="file" accept=".png,.jpg,.jpeg,.pdf" required>
+                    <div class="preview-container">
+                        <img id="preview" class="preview-image" alt="Preview">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Save Certificate</button>
+            </form>
+        </section>
+
+        <section class="filter-section">
+            <div class="category-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="AI/ML">AI/ML</button>
+                <button class="filter-btn" data-category="Web Development">Web Development</button>
+                <button class="filter-btn" data-category="Internships">Internships</button>
+                <button class="filter-btn" data-category="Others">Others</button>
+            </div>
+        </section>
+
+        <section class="certificates-section">
+            <div id="certificates-container" class="certificates-grid">
+                <!-- Certificate cards will be dynamically inserted here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for viewing certificate details -->
+    <div id="certificate-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-preview" id="modal-preview">
+                    <!-- Preview will be inserted here -->
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-title"></h2>
+                    <p><span class="detail-label">Issuer:</span> <span id="modal-issuer"></span></p>
+                    <p><span class="detail-label">Category:</span> <span id="modal-category"></span></p>
+                    <p><span class="detail-label">Description:</span></p>
+                    <p id="modal-description"></p>
+                    <div class="modal-actions">
+                        <button id="modal-download" class="btn-primary">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Dhilip Kumar R | AI All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Sample initial certificates data
+        const initialCertificates = [
+            {
+                id: 1,
+                title: "TensorFlow Developer Certificate",
+                issuer: "TensorFlow",
+                description: "Credential validating expertise in machine learning and TensorFlow framework.",
+                category: "AI/ML",
+                fileType: "pdf",
+                fileData: null
+            },
+            {
+                id: 2,
+                title: "Web Development Bootcamp",
+                issuer: "FreeCodeCamp",
+                description: "Comprehensive course covering HTML, CSS, JavaScript, and modern frameworks.",
+                category: "Web Development",
+                fileType: "pdf",
+                fileData: null
+            },
+            {
+                id: 3,
+                title: "Summer Internship Completion",
+                issuer: "AICTE",
+                description: "Successfully completed 8-week internship program in software development.",
+                category: "Internships",
+                fileType: "pdf",
+                fileData: null
+            }
+        ];
+
+        // DOM Elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const certificateForm = document.getElementById('certificate-form');
+        const certificatesContainer = document.getElementById('certificates-container');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const fileInput = document.getElementById('file');
+        const previewImage = document.getElementById('preview');
+        const modal = document.getElementById('certificate-modal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const modalPreview = document.getElementById('modal-preview');
+        const modalTitle = document.getElementById('modal-title');
+        const modalIssuer = document.getElementById('modal-issuer');
+        const modalCategory = document.getElementById('modal-category');
+        const modalDescription = document.getElementById('modal-description');
+        const modalDownload = document.getElementById('modal-download');
+
+        // State
+        let certificates = [];
+        let currentFilter = 'all';
+        let currentCertificate = null;
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCertificates();
+            renderCertificates();
+            setupEventListeners();
+        });
+
+        // Load certificates from localStorage or use initial data
+        function loadCertificates() {
+            const storedCertificates = localStorage.getItem('certificates');
+            if (storedCertificates) {
+                certificates = JSON.parse(storedCertificates);
+            } else {
+                certificates = [...initialCertificates];
+                saveCertificates();
+            }
+        }
+
+        // Save certificates to localStorage
+        function saveCertificates() {
+            localStorage.setItem('certificates', JSON.stringify(certificates));
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Theme toggle
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Form submission
+            certificateForm.addEventListener('submit', handleFormSubmit);
+            
+            // File input change for preview
+            fileInput.addEventListener('change', handleFilePreview);
+            
+            // Filter buttons
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Set current filter and re-render
+                    currentFilter = button.dataset.category;
+                    renderCertificates();
+                });
+            });
+            
+            // Modal close
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Modal download
+            modalDownload.addEventListener('click', () => {
+                if (currentCertificate) {
+                    downloadCertificate(currentCertificate);
+                }
+            });
+        }
+
+        // Handle file preview
+        function handleFilePreview() {
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (file.type.startsWith('image/')) {
+                        previewImage.src = e.target.result;
+                        previewImage.style.display = 'block';
+                    } else {
+                        previewImage.style.display = 'none';
+                    }
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewImage.style.display = 'none';
+            }
+        }
+
+        // Toggle dark/light theme
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+            
+            // Save theme preference
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const title = document.getElementById('title').value;
+            const issuer = document.getElementById('issuer').value;
+            const description = document.getElementById('description').value;
+            const category = document.getElementById('category').value;
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                alert('Please select a file.');
+                return;
+            }
+            
+            // Create new certificate object
+            const newCertificate = {
+                id: Date.now(), // Unique ID
+                title,
+                issuer,
+                description,
+                category,
+                fileType: file.type.startsWith('image/') ? 'image' : 'pdf'
+            };
+            
+            // Read file data
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                newCertificate.fileData = e.target.result;
+                
+                // Add to certificates array and save
+                certificates.push(newCertificate);
+                saveCertificates();
+                
+                // Reset form
+                certificateForm.reset();
+                previewImage.style.display = 'none';
+                
+                // Re-render certificates
+                renderCertificates();
+                
+                alert('Certificate saved successfully!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Render certificates based on current filter
+        function renderCertificates() {
+            // Filter certificates
+            const filteredCertificates = currentFilter === 'all' 
+                ? certificates 
+                : certificates.filter(cert => cert.category === currentFilter);
+            
+            // Clear container
+            certificatesContainer.innerHTML = '';
+            
+            // Render certificates
+            if (filteredCertificates.length === 0) {
+                certificatesContainer.innerHTML = '<p class="no-certificates">No certificates found. Upload a new certificate to get started!</p>';
+                return;
+            }
+            
+            filteredCertificates.forEach(certificate => {
+                const card = createCertificateCard(certificate);
+                certificatesContainer.appendChild(card);
+            });
+        }
+
+        // Create certificate card element
+        function createCertificateCard(certificate) {
+            const card = document.createElement('div');
+            card.className = 'certificate-card';
+            
+            // Determine what to show in the image area
+            let imageContent;
+            if (certificate.fileType === 'image' && certificate.fileData) {
+                imageContent = `<img src="${certificate.fileData}" alt="${certificate.title}">`;
+            } else if (certificate.fileType === 'pdf' && certificate.fileData) {
+                imageContent = '<i class="fas fa-file-pdf"></i>';
+            } else {
+                // Default case for certificates without fileData or new certificates
+                imageContent = '<i class="fas fa-file-certificate"></i>';
+            }
+            
+            card.innerHTML = `
+                <div class="certificate-image">
+                    ${imageContent}
+                </div>
+                <div class="certificate-content">
+                    <h3 class="certificate-title">${certificate.title}</h3>
+                    <p class="certificate-issuer">
+                        Issued by: ${certificate.issuer}
+                    </p>
+                    <p class="certificate-description">${certificate.description}</p>
+                    <div class="certificate-actions">
+                        <button class="btn-secondary view-btn" data-id="${certificate.id}">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                        <button class="btn-secondary download-btn" data-id="${certificate.id}">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Add event listeners for view and download buttons
+            const viewBtn = card.querySelector('.view-btn');
+            const downloadBtn = card.querySelector('.download-btn');
+            
+            viewBtn.addEventListener('click', () => {
+                openModal(certificate);
+            });
+            
+            downloadBtn.addEventListener('click', () => {
+                downloadCertificate(certificate);
+            });
+            
+            return card;
+        }
+
+        // Open modal with certificate details
+        function openModal(certificate) {
+            currentCertificate = certificate;
+            
+            // Set modal content
+            modalTitle.textContent = certificate.title;
+            modalIssuer.textContent = certificate.issuer;
+            modalCategory.textContent = certificate.category;
+            modalDescription.textContent = certificate.description;
+            
+            // Set preview
+            if (certificate.fileType === 'image' && certificate.fileData) {
+                modalPreview.innerHTML = `<img src="${certificate.fileData}" alt="${certificate.title}">`;
+            } else {
+                modalPreview.innerHTML = '<i class="fas fa-file-pdf"></i>';
+            }
+            
+            // Show modal
+            modal.style.display = 'flex';
+        }
+
+        // Download certificate
+        function downloadCertificate(certificate) {
+            if (certificate.fileData) {
+                const link = document.createElement('a');
+                link.href = certificate.fileData;
+                link.download = `${certificate.title}.${certificate.fileType === 'image' ? 'png' : 'pdf'}`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        }
+
+        // Check for saved theme preference
+        window.addEventListener('load', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                const icon = themeToggle.querySelector('i');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        });
+
+        /*
+         * Backend Integration Note:
+         * To connect this to a real backend:
+         * 1. Replace localStorage with API calls to save/retrieve certificates
+         * 2. Implement file upload endpoint on the server
+         * 3. Store files on cloud storage (AWS S3, Firebase Storage, etc.)
+         * 4. Update download functionality to use server endpoints
+         * 5. Add user authentication if needed
+         */
+    </script>
+</body>
+</html>
